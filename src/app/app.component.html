@@ -1,0 +1,21 @@
+
+ <div class="todo-container">
+    <h1>{{title}}</h1>
+    <div class="input-container">
+      <input type="text" placeholder="Ajoute une tache" [(ngModel)]="tacheInsert">
+      <button class="add-btn" (click)="ajouterTache()">+</button>
+    </div>
+
+    <div *ngFor="let tache of listeTaches">
+   <ul class="todo-list">
+      <li class="task">
+        <input type="checkbox" [checked]="tache.isChecked()" (click)="finirTache(tache.getId())">
+        <span [ngStyle]="{ 'text-decoration': tache.isChecked() ? 'line-through' : 'none' }"> {{tache.getLibelle()}}</span>
+        <button class="delete-btn" (click)="enleverTache(tache.getId())">×</button>
+      </li>
+    </ul>
+    </div>
+
+    <p class="remaining">Toutes les taches a faire : {{tailleTableau}}</p>
+    <p class="remaining">Les taches qui te restent : {{getTacheNonTermine()}}</p>
+  </div>
