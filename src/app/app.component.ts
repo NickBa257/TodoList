@@ -34,24 +34,27 @@ export class AppComponent {
       }
   }
 
-ajouterTache(): void {
+ajouterTache(event?: KeyboardEvent): void {
+
+  if (event && event.key !== "Enter") {
+    return; 
+  }
+
   if (this.tacheInsert.trim() !== "") {
     this.listeTaches.push(new Tache(this.tacheInsert.trim()));
-    this.tailleTableau =  this.listeTaches.length;
-    this.tacheInsert = ""; 
-  }else{
+    this.tailleTableau = this.listeTaches.length;
+    this.tacheInsert = "";
+  } else {
     alert("Pas de chaine vide acceptable!");
   }
 }
+
+
 enleverTache(id: number): void {
   const index = this.listeTaches.findIndex(t => t.getId() === id);
   if (index !== -1) {
     this.listeTaches.splice(index, 1);
     this.tailleTableau = this.listeTaches.length;
-     }
-    }
-    
- }
   }
 }
 }
